@@ -108,9 +108,7 @@ Where:
 
 Neural weights update using emotional learning:
 
-```
-dW = learning_rate × input_signal × output_error
-```
+The controller learns by updating its weights based on control errors and sensory inputs. Fear learning responds quickly to mistakes, while reward learning strengthens successful strategies.
 
 This mimics how the brain learns from emotional feedback!
 
