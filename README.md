@@ -66,7 +66,7 @@ pip install -r requirements.txt
 ### Run the Controller
 
 ```bash
-python BELBIC_repo.py
+python BELBIC.py
 ```
 
 The script will:
@@ -126,7 +126,7 @@ This mimics how the brain learns from emotional feedback!
 
 ## Files
 
-- `BELBIC_repo.py` - Main controller implementation
+- `BELBIC.py` - Main controller implementation
 - `requirements.txt` - Python dependencies
 - `README.md` - This file
 - `LICENSE` - MIT License
