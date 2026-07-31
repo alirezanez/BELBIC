@@ -33,9 +33,9 @@ N3 = 5
 Vf = 0.000 * 1 * np.ones(N3)
 Wf = 0 * 1 * 0.5 * np.linspace(-1.0, 1, N3)
 Vthf = 0.000 * 1 * np.ones(1)
-Vg = 0.0034 * 1 * np.ones(N3)
-Wg = -0.002 * 1 * np.ones(N3)
-Vthg = 0.0034 * 1 * np.ones(1)
+Vg = .0034 * 1 * np.ones(N3)
+Wg = -.002 * 1 * np.ones(N3)
+Vthg = .0034 * 1 * np.ones(1)
 
 Vf1 = np.concatenate([Vf, Vthf])
 Vg1 = np.concatenate([Vg, Vthg])
@@ -43,9 +43,9 @@ Vg1 = np.concatenate([Vg, Vthg])
 alfaf = 5
 alfag = 0.0002
 betaf = 5
-betag = 0.0001
+betag = .0001
 bf = -0.05
-beta1f = 0.05
+beta1f = .05
 bg = 0
 beta1g = betag
 
@@ -122,62 +122,69 @@ ISEbel[0] = e1[0] ** 2
 for i in range(1, len(t)):
     ISEbel[i] = ISEbel[i-1] + e1[i] ** 2
 
-plt.figure(figsize=(12, 8))
+# ===== FIGURE 1: Position and Velocity =====
+plt.figure(1, figsize=(12, 5))
 plt.subplot(2, 1, 1)
-plt.plot(t, x1, linewidth=2, label='Actual')
+plt.plot(t, x1, linewidth=2, label='Actual', color='blue')
 plt.plot(t, xd, '--r', linewidth=2, label='Desired')
-plt.ylabel('x_1')
-plt.legend()
-plt.grid(True)
+plt.ylabel('x_1 (rad)', fontsize=11)
+plt.legend(fontsize=10)
+plt.grid(True, alpha=0.3)
+plt.title('BELBIC Controller: Position Tracking', fontsize=12, fontweight='bold')
 
 plt.subplot(2, 1, 2)
-plt.plot(t, x2, linewidth=2, label='Actual')
+plt.plot(t, x2, linewidth=2, label='Actual', color='blue')
 plt.plot(t, x2d, '--r', linewidth=2, label='Desired')
-plt.ylabel('x_2')
-plt.xlabel('time (s)')
-plt.legend()
-plt.grid(True)
-plt.tight_layout()
-plt.show()
+plt.ylabel('x_2 (rad/s)', fontsize=11)
+plt.xlabel('Time (s)', fontsize=11)
+plt.legend(fontsize=10)
+plt.grid(True, alpha=0.3)
 
-plt.figure(figsize=(12, 8))
+# ===== FIGURE 2: Control Input and Error =====
+plt.figure(2, figsize=(12, 5))
 plt.subplot(2, 1, 1)
-plt.plot(t, u, linewidth=2)
-plt.ylabel('control input')
-plt.grid(True)
+plt.plot(t, u, linewidth=2, color='green')
+plt.ylabel('Control Input u(t) (N)', fontsize=11)
+plt.grid(True, alpha=0.3)
+plt.title('Control Effort and Tracking Error', fontsize=12, fontweight='bold')
 
 plt.subplot(2, 1, 2)
-plt.plot(t, e1, linewidth=2)
-plt.xlabel('time (s)')
-plt.ylabel('error')
-plt.grid(True)
-plt.tight_layout()
+plt.plot(t, e1, linewidth=2, color='red')
+plt.ylabel('Tracking Error e1(t) (rad)', fontsize=11)
+plt.xlabel('Time (s)', fontsize=11)
+plt.grid(True, alpha=0.3)
+
+# ===== FIGURE 3: Approximated f(x) =====
+plt.figure(3, figsize=(12, 5))
+plt.plot(t, Ef_array, linewidth=2, label='Approximated (BELBIC)', color='blue')
+plt.plot(t, temp11, '--r', linewidth=2, label='Actual System')
+plt.xlabel('Time (s)', fontsize=11)
+plt.ylabel('f(x)', fontsize=11)
+plt.legend(fontsize=10)
+plt.grid(True, alpha=0.3)
+plt.title('System Dynamics Approximation: f(x)', fontsize=12, fontweight='bold')
+
+# ===== FIGURE 4: Approximated g(x) =====
+plt.figure(4, figsize=(12, 5))
+plt.plot(t, Eg_array, linewidth=2, label='Approximated (BELBIC)', color='blue')
+plt.plot(t, G, '--r', linewidth=2, label='Actual System')
+plt.xlabel('Time (s)', fontsize=11)
+plt.ylabel('g(x)', fontsize=11)
+plt.legend(fontsize=10)
+plt.grid(True, alpha=0.3)
+plt.title('System Dynamics Approximation: g(x)', fontsize=12, fontweight='bold')
+
+# ===== SHOW ALL PLOTS SIMULTANEOUSLY =====
 plt.show()
 
-plt.figure(figsize=(12, 5))
-plt.plot(t, Ef_array, linewidth=2, label='Approximated')
-plt.plot(t, temp11, '--r', linewidth=2, label='Actual')
-plt.xlabel('time (s)')
-plt.ylabel('f(x)')
-plt.legend()
-plt.grid(True)
-plt.tight_layout()
-plt.show()
-
-plt.figure(figsize=(12, 5))
-plt.plot(t, Eg_array, linewidth=2, label='Approximated')
-plt.plot(t, G, '--r', linewidth=2, label='Actual')
-plt.xlabel('time (s)')
-plt.ylabel('g(x)')
-plt.legend()
-plt.grid(True)
-plt.tight_layout()
-plt.show()
-
+# ===== PRINT RESULTS =====
+print(f"\n{'='*50}")
+print(f"BELBIC Control Performance Summary")
+print(f"{'='*50}")
+print(f"MSE (Mean Squared Error): {MSET:.6f}")
 J = np.sum(np.abs(u)) / len(t)
+print(f"Control Effort (Average |u|): {J:.6f}")
 avg_y_time = 1000 * np.mean(y_time)
-
-print(f"MSE: {MSET}")
-print(f"J (Control effort): {J}")
-print(f"Average computation time per iteration (ms): {avg_y_time}")
-print(f"Total execution time: {time.time() - start_time:.2f} seconds")
+print(f"Average Computation Time: {avg_y_time:.3f} ms")
+print(f"Total Execution Time: {time.time() - start_time:.2f} seconds")
+print(f"{'='*50}\n")
