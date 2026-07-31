@@ -4,7 +4,7 @@ A Python implementation of an emotional learning-based controller for adaptive p
 
 ## Overview
 
-This repository implements the **Brain Emotional Learning Based Intelligent Controller (BELBIC)** algorithm, which mimics emotional learning mechanisms in the brain to approximate system parameters and generate adaptive control signals.
+This repository implements the **Brain Emotional Learning Based Intelligent Controller (BELBIC)** algorithm, which mimics brain-based emotional learning mechanisms to approximate system parameters and generate adaptive control signals.
 
 **Key Application:** Inverted pendulum control - a classic benchmark problem demonstrating:
 - Real-time parameter approximation
@@ -80,9 +80,9 @@ The script will:
 ### Example Output
 
 ```
-MSE (Mean Squared Error): 0.015
-Control Effort (Average |u|): 2.34
-Computation Time: 125 ms
+MSE (Mean Squared Error)
+Control Effort (Average |u|)
+Computation Time
 ```
 
 Lower MSE = better tracking performance
@@ -122,29 +122,19 @@ This mimics how the brain learns from emotional feedback!
 - Pole length: 3 m
 - Gravitational acceleration: 9.8 m/s²
 
-**Control Objective:** Stabilize pendulum angle around 0 rad (upright position)
-
-## Results
-
-| Metric | Value |
-|--------|-------|
-| Tracking MSE | ~0.015 |
-| Settling Time | ~8 sec |
-| Max Control Effort | ~2.5 N |
-| Computational Cost | ~125 ms |
+**Control Objective:**  Track sinusoidal position reference with minimal error
 
 ## Files
 
 - `BELBIC_repo.py` - Main controller implementation
 - `requirements.txt` - Python dependencies
-- `BELBIC_Baghbani.m` - Original MATLAB implementation (reference)
 - `README.md` - This file
 - `LICENSE` - MIT License
 
 ## Theory & References
 
 The BELBIC algorithm is based on:
-- Caro Luna et al., "A brain-based immune system for autonomous systems"
+- Caro Lucas et al., " Introducing Belbic: Brain Emotional Learning Based Intelligent Controller"
 - Emotional learning architecture inspired by neuroscience
 - RBF neural networks for function approximation
 
