@@ -132,7 +132,8 @@ This mimics how the brain learns from emotional feedback!
 ## Theory & References
 
 The BELBIC algorithm is based on:
-- Caro Lucas et al., " Introducing Belbic: Brain Emotional Learning Based Intelligent Controller"
+- C. Lucas, D. Shahmirzadi, and N. Sheikholeslami, "Introducing BELBIC: Brain Emotional Learning Based Intelligent Controller," *Intelligent Automation & Soft Computing*, vol. 10, no. 1, pp. 11–21, 2004.
+- F. Baghbani, M.-R. Akbarzadeh-T, and M.-B. Naghibi-Sistani, "Stable robust adaptive radial basis emotional neurocontrol for a class of uncertain nonlinear systems," *Neurocomputing*, vol. 309, pp. 11–26, 2018. [doi:10.1016/j.neucom.2018.03.051](https://doi.org/10.1016/j.neucom.2018.03.051)
 - Emotional learning architecture inspired by neuroscience
 - RBF neural networks for function approximation
 
